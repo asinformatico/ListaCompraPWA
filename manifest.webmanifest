@@ -1,0 +1,18 @@
+{
+  "name": "Compra — Asistente Mercadona",
+  "short_name": "Compra",
+  "description": "Lista de la compra local y offline",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f6",
+  "theme_color": "#087b43",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

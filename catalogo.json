@@ -1,0 +1,138 @@
+{
+  "source": "catalogo de ejemplo local; actualizar desde tools/sync_catalog.py",
+  "updated_at": null,
+  "categories": [
+    {
+      "id": "fruta",
+      "name": "Fruta y verdura"
+    },
+    {
+      "id": "despensa",
+      "name": "Despensa"
+    },
+    {
+      "id": "lacteos",
+      "name": "Lácteos"
+    },
+    {
+      "id": "limpieza",
+      "name": "Limpieza"
+    },
+    {
+      "id": "otros",
+      "name": "Otros"
+    }
+  ],
+  "products": [
+    {
+      "id": "demo-001",
+      "name": "Leche entera Hacendado",
+      "category": "Lácteos",
+      "price": 0.83,
+      "format": "1 L",
+      "ean": "8400000000011"
+    },
+    {
+      "id": "demo-002",
+      "name": "Leche semidesnatada Hacendado",
+      "category": "Lácteos",
+      "price": 0.83,
+      "format": "1 L",
+      "ean": "8400000000028"
+    },
+    {
+      "id": "demo-003",
+      "name": "Yogur natural Hacendado",
+      "category": "Lácteos",
+      "price": 1.05,
+      "format": "Pack 8 unidades",
+      "ean": "8400000000035"
+    },
+    {
+      "id": "demo-004",
+      "name": "Queso curado en lonchas",
+      "category": "Lácteos",
+      "price": 2.35,
+      "format": "200 g",
+      "ean": "8400000000042"
+    },
+    {
+      "id": "demo-005",
+      "name": "Plátano de Canarias",
+      "category": "Fruta y verdura",
+      "price": 1.79,
+      "format": "1 kg"
+    },
+    {
+      "id": "demo-006",
+      "name": "Tomate ensalada",
+      "category": "Fruta y verdura",
+      "price": 2.19,
+      "format": "1 kg"
+    },
+    {
+      "id": "demo-007",
+      "name": "Patata",
+      "category": "Fruta y verdura",
+      "price": 1.65,
+      "format": "2 kg"
+    },
+    {
+      "id": "demo-008",
+      "name": "Arroz redondo",
+      "category": "Despensa",
+      "price": 1.25,
+      "format": "1 kg",
+      "ean": "8400000000080"
+    },
+    {
+      "id": "demo-009",
+      "name": "Aceite de oliva suave",
+      "category": "Despensa",
+      "price": 7.25,
+      "format": "1 L"
+    },
+    {
+      "id": "demo-010",
+      "name": "Pasta espagueti",
+      "category": "Despensa",
+      "price": 0.85,
+      "format": "500 g"
+    },
+    {
+      "id": "demo-011",
+      "name": "Atún claro al natural",
+      "category": "Despensa",
+      "price": 2.65,
+      "format": "Pack 3 latas"
+    },
+    {
+      "id": "demo-012",
+      "name": "Detergente ropa",
+      "category": "Limpieza",
+      "price": 5.95,
+      "format": " botella"
+    },
+    {
+      "id": "demo-013",
+      "name": "Papel higiénico",
+      "category": "Limpieza",
+      "price": 4.2,
+      "format": "Pack 12 rollos"
+    },
+    {
+      "id": "demo-014",
+      "name": "Lavavajillas concentrado",
+      "category": "Limpieza",
+      "price": 1.75,
+      "format": "750 ml"
+    },
+    {
+      "id": "demo-015",
+      "name": "Huevos camperos",
+      "category": "Otros",
+      "price": 2.45,
+      "format": "Docena"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#087b43">
+  <meta name="description" content="Lista de la compra local para comprar en Mercadona, incluso sin conexión.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Compra — Mercadona</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">C</span><div><strong>compra</strong><small>ASISTENTE DE SUPERMERCADO</small></div></div>
+  <div class="top-actions"><span id="connection" class="status">● Sin conexión</span><button id="installBtn" class="icon-btn" hidden aria-label="Instalar aplicación">↓</button></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">TU COMPRA, BAJO CONTROL</p><h1>¿Qué falta<br>en casa?</h1><p class="muted">Prepara la lista. Nosotros la ordenamos.</p></div>
+    <div class="basket-art" aria-hidden="true">🛒</div>
+  </section>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button class="tab active" data-view="list">Mi lista</button>
+    <button class="tab" data-view="catalog">Catálogo</button>
+    <button class="tab" data-view="history">Historial</button>
+  </nav>
+
+  <section id="view-list" class="view active">
+    <div class="summary-grid">
+      <article class="summary-card"><span>Por comprar</span><strong id="pendingCount">0</strong><small>productos</small></article>
+      <article class="summary-card"><span>Estimación</span><strong id="totalPrice">0,00 €</strong><small>importe pendiente</small></article>
+      <article class="summary-card progress-card"><span>Completado</span><strong id="progressText">0%</strong><div class="progress"><i id="progressBar"></i></div></article>
+    </div>
+    <div class="budget-row">
+      <div><strong>Presupuesto</strong><small id="budgetHint">Sin límite establecido</small></div>
+      <button id="budgetBtn" class="secondary-btn">Configurar</button>
+    </div>
+    <div class="toolbar">
+      <h2>Tu lista</h2>
+      <div class="toolbar-actions"><button id="scanBtn" class="secondary-btn">▣ Escanear</button><button id="finishBtn" class="primary-btn">Finalizar compra</button></div>
+    </div>
+    <div class="add-row"><input id="quickInput" placeholder="Añadir producto manualmente…" autocomplete="off"><button id="quickAdd" class="primary-btn">Añadir</button></div>
+    <div id="shoppingList" class="shopping-list"></div>
+    <div id="emptyList" class="empty-state"><div>🧺</div><strong>Tu lista está vacía</strong><p>Busca productos en el catálogo o añade uno manualmente.</p><button class="primary-btn" data-goto="catalog">Explorar catálogo</button></div>
+    <div class="list-footer"><button id="clearDone" class="text-btn">Quitar productos comprados</button><button id="clearList" class="text-btn danger">Vaciar lista</button></div>
+  </section>
+
+  <section id="view-catalog" class="view">
+    <div class="section-heading"><div><p class="eyebrow">PRODUCTOS</p><h2>Catálogo Mercadona</h2></div><span id="catalogCount" class="count-pill">Cargando…</span></div>
+    <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar leche, arroz, detergente…"><button id="clearSearch" aria-label="Borrar búsqueda">×</button></div>
+    <div class="filter-row"><select id="categoryFilter"><option value="">Todas las categorías</option></select><select id="sortFilter"><option value="name">Nombre A–Z</option><option value="priceAsc">Precio: menor primero</option><option value="priceDesc">Precio: mayor primero</option></select></div>
+    <div id="productGrid" class="product-grid"></div>
+    <div id="catalogEmpty" class="empty-state"><div>🔎</div><strong>No se han encontrado productos</strong><p>Prueba otra búsqueda o importa un catálogo actualizado.</p></div>
+    <div class="catalog-tools"><button id="importBtn" class="secondary-btn">Importar catálogo JSON</button><button id="refreshBtn" class="secondary-btn">Actualizar catálogo</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div>
+    <p class="tiny-note">Los productos y precios dependen del catálogo descargado y pueden no coincidir con tu tienda física.</p>
+  </section>
+
+  <section id="view-history" class="view">
+    <div class="section-heading"><div><p class="eyebrow">TUS COMPRAS</p><h2>Historial</h2></div><span id="historyCount" class="count-pill">0 compras</span></div>
+    <div id="historyList" class="history-list"></div>
+    <div id="emptyHistory" class="empty-state"><div>📋</div><strong>Aún no hay compras guardadas</strong><p>Cuando finalices una compra aparecerá aquí.</p></div>
+  </section>
+</main>
+
+<footer><span>COMPRA · DATOS EN TU DISPOSITIVO</span><button id="settingsBtn" class="text-btn">Ajustes y datos</button></footer>
+
+<dialog id="budgetDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" aria-label="Cerrar">×</button><p class="eyebrow">CONTROL DE GASTO</p><h2>Tu presupuesto</h2><label>Importe máximo (€)<input id="budgetInput" type="number" min="0" step="0.01" placeholder="Ej. 80"></label><div class="dialog-actions"><button value="cancel" class="secondary-btn">Cancelar</button><button id="saveBudget" value="save" class="primary-btn">Guardar</button></div></form></dialog>
+
+<dialog id="scanDialog"><div class="dialog-card scan-card"><button id="closeScan" class="dialog-close">×</button><p class="eyebrow">LECTOR EAN</p><h2>Escanear producto</h2><video id="scannerVideo" playsinline></video><p id="scanMessage" class="muted">Apunta la cámara al código de barras.</p><label>O introduce el código manualmente<input id="eanInput" inputmode="numeric" placeholder="EAN / código de barras"></label><div class="dialog-actions"><button id="manualLookup" class="primary-btn">Buscar código</button></div></div></dialog>
+
+<dialog id="settingsDialog"><div class="dialog-card"><button id="closeSettings" class="dialog-close">×</button><p class="eyebrow">DATOS LOCALES</p><h2>Ajustes y datos</h2><p class="muted">La lista, el presupuesto y el historial se guardan en este dispositivo.</p><div class="settings-actions"><button id="exportBtn" class="secondary-btn">Exportar copia de seguridad</button><label class="secondary-btn file-label">Restaurar copia<input id="backupInput" type="file" accept=".json,application/json" hidden></label><button id="resetBtn" class="text-btn danger">Borrar todos los datos</button></div><p class="tiny-note">La aplicación no envía tus listas a ningún servidor.</p></div></dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="./app.js"></script>
+</body>
+</html>
