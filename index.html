@@ -49,13 +49,13 @@
   </section>
 
   <section id="view-catalog" class="view">
-    <div class="section-heading"><div><p class="eyebrow">PRODUCTOS</p><h2>Catálogo Mercadona</h2></div><span id="catalogCount" class="count-pill">Cargando…</span></div>
+    <div class="section-heading"><div><p class="eyebrow">PRODUCTOS</p><h2>Catálogo multisupermercado</h2></div><span id="catalogCount" class="count-pill">Cargando…</span></div>
     <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar leche, arroz, detergente…"><button id="clearSearch" aria-label="Borrar búsqueda">×</button></div>
-    <div class="filter-row"><select id="categoryFilter"><option value="">Todas las categorías</option></select><select id="sortFilter"><option value="name">Nombre A–Z</option><option value="priceAsc">Precio: menor primero</option><option value="priceDesc">Precio: mayor primero</option></select></div>
-    <div id="productGrid" class="product-grid"></div>
+    <div class="filter-row"><select id="chainFilter" aria-label="Supermercado"><option value="">Todos los supermercados</option></select><select id="categoryFilter"><option value="">Todas las categorías</option></select><select id="sortFilter"><option value="name">Nombre A–Z</option><option value="priceAsc">Precio: menor primero</option><option value="priceDesc">Precio: mayor primero</option></select></div>
+    <p id="sourceStatus" class="tiny-note"></p><button id="basketCompare" class="secondary-btn">Comparar mi cesta</button><div id="productGrid" class="product-grid"></div>
     <div id="catalogEmpty" class="empty-state"><div>🔎</div><strong>No se han encontrado productos</strong><p>Prueba otra búsqueda o importa un catálogo actualizado.</p></div>
     <div class="catalog-tools"><button id="importBtn" class="secondary-btn">Importar catálogo JSON</button><button id="refreshBtn" class="secondary-btn">Actualizar catálogo</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div>
-    <p class="tiny-note">Los productos y precios dependen del catálogo descargado y pueden no coincidir con tu tienda física.</p>
+    <p class="tiny-note">Datos: <a href="https://github.com/ruvelro/opencesta">OpenCesta</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Los precios pueden no coincidir con tu tienda física.</p>
   </section>
 
   <section id="view-history" class="view">
@@ -73,7 +73,7 @@
 
 <dialog id="settingsDialog"><div class="dialog-card"><button id="closeSettings" class="dialog-close">×</button><p class="eyebrow">DATOS LOCALES</p><h2>Ajustes y datos</h2><p class="muted">La lista, el presupuesto y el historial se guardan en este dispositivo.</p><div class="settings-actions"><button id="exportBtn" class="secondary-btn">Exportar copia de seguridad</button><label class="secondary-btn file-label">Restaurar copia<input id="backupInput" type="file" accept=".json,application/json" hidden></label><button id="resetBtn" class="text-btn danger">Borrar todos los datos</button></div><p class="tiny-note">La aplicación no envía tus listas a ningún servidor.</p></div></dialog>
 
-<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="compareDialog"><div class="dialog-card"><button id="closeCompare" class="dialog-close">×</button><h2 id="compareTitle">Comparación</h2><div id="compareResults"></div></div></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script src="./app.js"></script>
 </body>
 </html>
